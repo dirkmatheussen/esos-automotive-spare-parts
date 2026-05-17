@@ -1,0 +1,81 @@
+{
+  "spec_version": "1.0",
+  "name": "esos-automotive-spare-parts",
+  "display_name": "Automotive Spare Parts ESOS Plugin",
+  "version": "1.0.0",
+  "description": "Domain-specific ESOS constitution for an Automotive Spare Parts B2B platform: OEM and aftermarket parts ordering, distribution, multi-tier supplier integration, dealer portals, recall traceability, and pricing controls. Derived from esos-generic-plugin-constitution@3.1.0. Provides the five specialist subagents, the three common skills, the five per-role review skills, and the validate workflow skill — fully self-contained.",
+  "type": "domain-constitution",
+  "inherits_from": "esos-generic-plugin-constitution@3.1.0",
+  "kind": "derived",
+  "license": "see LICENSE in repository root",
+  "maintainers": [
+    {
+      "name": "ESOS Constitution Administrator",
+      "email": "wispelberg@gmail.com"
+    }
+  ],
+  "ratified": "2026-05-17",
+  "last_amended": "2026-05-17",
+  "constitution": {
+    "version": "1.0.0",
+    "root": "constitution.md",
+    "rulesets_dir": "rulesets",
+    "domain_dir": "domain",
+    "shared_dir": "shared",
+    "validation_prompt": "VALIDATION.md",
+    "changelog": "CHANGELOG.md",
+    "severity_tier": "relaxed"
+  },
+  "derived_from_brief": {
+    "logical_id": "f4541aaf-e811-4b47-8aed-c7b41c6ee243",
+    "domain_slug": "automotive-spare-parts",
+    "severity_tier": "relaxed",
+    "risk_profile": "medium",
+    "jurisdictions": ["EU", "UK", "US"],
+    "brief_snapshot": "/tmp/esos-brief-automotive-spare-parts.md",
+    "extra_mandatory_sections": [
+      "recall_traceability",
+      "supplier_integration",
+      "pricing_controls"
+    ],
+    "domain_tags": ["automotive", "spare-parts", "supply-chain", "b2b", "oem", "aftermarket"]
+  },
+  "provides": {
+    "agents": [
+      { "name": "esos-analyst",     "path": "agents/esos-analyst.md",     "specialist_class": "BUSINESS_REQUIREMENTS_VERIFICATION" },
+      { "name": "esos-security",    "path": "agents/esos-security.md",    "specialist_class": "SECURITY_REQUIREMENTS_VERIFICATION" },
+      { "name": "esos-compliance",  "path": "agents/esos-compliance.md",  "specialist_class": "COMPLIANCE_REQUIREMENTS_VERIFICATION" },
+      { "name": "esos-coding",      "path": "agents/esos-coding.md",      "specialist_class": "IMPLEMENTATION_ARTIFACT_GENERATION" },
+      { "name": "esos-testing",     "path": "agents/esos-testing.md",     "specialist_class": "TEST_ARTIFACT_GENERATION" }
+    ],
+    "skills": {
+      "common": [
+        { "name": "esos-finding-emission",    "path": "skills/esos-finding-emission/SKILL.md" },
+        { "name": "esos-ruleset-resolution",  "path": "skills/esos-ruleset-resolution/SKILL.md" },
+        { "name": "esos-severity-tier",       "path": "skills/esos-severity-tier/SKILL.md" }
+      ],
+      "review": [
+        { "name": "esos-analyst-review",      "path": "skills/esos-analyst-review/SKILL.md",    "role": "analyst" },
+        { "name": "esos-security-review",     "path": "skills/esos-security-review/SKILL.md",   "role": "security" },
+        { "name": "esos-compliance-review",   "path": "skills/esos-compliance-review/SKILL.md", "role": "compliance" },
+        { "name": "esos-coding-review",       "path": "skills/esos-coding-review/SKILL.md",     "role": "coding" },
+        { "name": "esos-testing-review",      "path": "skills/esos-testing-review/SKILL.md",    "role": "testing" }
+      ],
+      "workflow": [
+        { "name": "esos-validate-constitution", "path": "skills/esos-validate-constitution/SKILL.md", "base_only": false }
+      ]
+    },
+    "commands": [],
+    "hooks": [],
+    "mcp_servers": []
+  },
+  "self_containment": {
+    "policy": "strict",
+    "external_references_allowed": false,
+    "notes": "This derived plugin contains its own copy of every ruleset, every common skill, every review skill, every subagent shell, every domain doc, every shared doc, and the validate workflow skill. No runtime dependency on the generic base or any other ESOS plugin."
+  },
+  "forward_compatibility": {
+    "manifest_evolution_policy": "Additive keys MAY appear in higher spec_versions; consumers MUST ignore unknown keys. Removing a documented key requires a MAJOR spec_version bump.",
+    "unknown_fields": "ignore"
+  }
+}
